@@ -319,6 +319,14 @@
   ],
   "publications": [
     {
+      "name": "DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering",
+      "publisher": "arXiv preprint",
+      "releaseDate": "2026",
+      "authors": "Ruixiang Wang*, Xinyue Yao*, Xuanning Zhou*, Yueci Deng, Yongyi Su†, Kui Jia",
+      "type": "preprint",
+      "website": "https://arxiv.org/abs/2611.34671"
+    },
+    {
       "name": "RiCo: Neural Simulation of Rigid-Body Interactions via Local Contact Reasoning",
       "publisher": "arXiv preprint",
       "releaseDate": "2026",

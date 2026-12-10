@@ -127,7 +127,7 @@ def render_latex(publications):
         "% Committed with the CV so resume/ remains independently compilable.",
         r"\begin{rSection}{Publications and Reports}",
         r"{\fontsize{9.5}{11.8}\selectfont",
-        r"\begin{itemize}[leftmargin=1.8em,labelsep=0.5em,itemsep=5pt,topsep=1pt,parsep=0pt]",
+        r"\begin{itemize}[leftmargin=1.8em,labelsep=0.5em,itemsep=4pt,topsep=1pt,parsep=0pt]",
     ]
     for index, entry in enumerate(publications):
         authors = tex_escape(entry["authors"]).replace("Yueci Deng", r"\textbf{Yueci Deng}")

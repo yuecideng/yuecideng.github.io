@@ -106,6 +106,31 @@ I welcome research or open source project collaborations on Embodied Intelligenc
 <div class="publication-list" aria-label="Selected publications">
 <article class="research-row publication-row pub-card" data-year="2026">
   <div class="card-image">
+    <img src="https://robbinw.github.io/DemoFoundry-Web/media/figures/method.webp" alt="DemoFoundry pipeline for pairing recordings, training the renderer, and synthesizing robot demonstrations" loading="lazy" decoding="async">
+  </div>
+  <div class="card-content">
+    <h3 class="card-title"><a href="https://robbinw.github.io/DemoFoundry-Web/" class="papertitle">DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering</a></h3>
+    <div class="card-authors">
+      <a href="https://robbinw.github.io/">Ruixiang Wang</a><sup>*</sup>,
+      <a href="https://shinyueyao.github.io/">Xinyue Yao</a><sup>*</sup>,
+      <a href="https://shinning-zhou.github.io/">Xuanning Zhou</a><sup>*</sup>,
+      <a href="https://yuecideng.github.io"><strong>Yueci Deng</strong></a>,
+      <a href="https://yysu.site/">Yongyi Su</a><sup>†</sup>,
+      <a href="http://kuijia.site/">Kui Jia</a>
+    </div>
+    <div class="card-venue venue-pill">arXiv preprint, 2026</div>
+    <div class="action-links publication-links">
+      <a href="https://arxiv.org/abs/2611.34671" class="action-link"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>
+      <a href="https://robbinw.github.io/DemoFoundry-Web/" class="action-link"><i class="fas fa-globe" aria-hidden="true"></i> Project</a>
+      <a href="https://github.com/RobbinW/DemoFoundry" class="action-link"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://huggingface.co/datasets/RobbinWang123/DemoFoundry" class="action-link"><i class="fas fa-database" aria-hidden="true"></i> Dataset</a>
+    </div>
+    <p class="card-desc">DemoFoundry uses coding agents to program robot tasks in simulation and a renderer trained on paired real and simulated videos to produce photorealistic demonstrations with aligned action labels.</p>
+  </div>
+</article>
+
+<article class="research-row publication-row pub-card" data-year="2026">
+  <div class="card-image">
     <img src="images/research/rico.png" alt="RiCo framework for local contact reasoning and rigid-body motion prediction" loading="lazy" decoding="async">
   </div>
   <div class="card-content">

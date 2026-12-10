@@ -18,18 +18,18 @@ test("renders projects as a two-item editorial collection", () => {
   assert.ok(grid.includes('aria-label="Research projects"'));
 });
 
-test("renders publication controls and twelve publication rows", () => {
+test("renders publication controls and thirteen publication rows", () => {
   assert.ok(homepage.includes('id="pub-filter-bar"'));
   assert.ok(homepage.includes('class="publication-list"'));
   assert.equal(
     (homepage.match(/class="research-row publication-row pub-card"/g) || []).length,
-    12
+    13
   );
-  assert.equal((homepage.match(/<h3 class="card-title">/g) || []).length, 14);
+  assert.equal((homepage.match(/<h3 class="card-title">/g) || []).length, 15);
   assert.equal(
     (homepage.match(/class="research-row publication-row pub-card" data-year="2026"/g) || [])
       .length,
-    9
+    10
   );
   assert.equal(
     (homepage.match(/class="research-row publication-row pub-card" data-year="2025"/g) || [])
@@ -122,7 +122,7 @@ test("shows the updated employment dates, joint degrees, and PDF CV entry", () =
 });
 
 test("renders publication venues and complete descriptions", () => {
-  assert.equal((homepage.match(/class="card-venue venue-pill"/g) || []).length, 9);
+  assert.equal((homepage.match(/class="card-venue venue-pill"/g) || []).length, 10);
   assert.equal((homepage.match(/class="publication-summary"/g) || []).length, 0);
   assert.ok(!/<details[^>]*\sopen(?:\s|>)/.test(homepage));
   assert.ok(homepage.includes("PAct generates complete, part-decomposed"));
