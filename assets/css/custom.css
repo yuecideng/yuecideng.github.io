@@ -440,6 +440,25 @@ sup {
   object-fit: contain;
 }
 
+.project-row .embodichain-architecture {
+  aspect-ratio: 1688 / 1028;
+}
+
+.embodichain-architecture a {
+  display: block;
+  height: 100%;
+}
+
+.project-row .embodichain-architecture img {
+  color-scheme: light;
+  object-fit: contain;
+}
+
+.dark-theme .project-row .embodichain-architecture img,
+html[data-theme="dark"] .project-row .embodichain-architecture img {
+  color-scheme: dark;
+}
+
 .project-row .card-image img[alt="Open3D"] {
   background: #ffffff;
   object-fit: contain;

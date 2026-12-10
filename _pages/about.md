@@ -60,8 +60,10 @@ I welcome research or open source project collaborations on Embodied Intelligenc
 
 <div class="project-list" aria-label="Research projects">
 <article class="research-row project-row">
-  <div class="card-image">
-    <img src="https://raw.githubusercontent.com/DexForce/EmbodiChain/main/assets/imgs/teaser.jpg" alt="EmbodiChain">
+  <div class="card-image embodichain-architecture">
+    <a href="{{ '/images/embodichain-architecture-animated.svg' | relative_url }}" aria-label="View the full-size EmbodiChain architecture">
+      <img src="{{ '/images/embodichain-architecture-animated.svg' | relative_url }}" alt="EmbodiChain architecture, from simulation and task execution to robot learning, deployment, and evaluation" width="1688" height="1028">
+    </a>
   </div>
   <div class="card-content">
     <h3 class="card-title"><a href="https://github.com/DexForce/EmbodiChain" class="papertitle">EmbodiChain: An end-to-end, GPU-accelerated, and modular platform for building generalized Embodied Intelligence</a></h3>
