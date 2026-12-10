@@ -19,8 +19,8 @@ redirect_from:
   <div class="intro-bio">
     <h1 class="intro-name">Yueci Deng (邓岳慈)</h1>
     <p class="intro-affil">Ph.D. Student, School of Data Science, CUHK-SZ</p>
-    <p class="intro-text">I am a Ph.D. student at the Chinese University of Hong Kong, Shenzhen (CUHK-SZ), supervised by Prof. <a href="http://kuijia.site/">Kui Jia</a>. {{ cv.basics.summary | escape }}</p>
-    <p class="intro-text">Previously, I led the core engine team at <a href="https://en.dexforce.com/core.html">DexForce Technology</a> ({{ dexforce.dateLabel | escape }}), building robot simulation, synthetic data, and model training and deployment infrastructure. I hold an M.Sc. in Signal Processing from NTU, Singapore, and joint B.Eng. degrees from UESTC and the University of Glasgow, with First Class Honours from Glasgow.</p>
+    <p class="intro-text">I am a Ph.D. student at the Chinese University of Hong Kong, Shenzhen (CUHK-SZ), supervised by Prof. <a href="http://kuijia.site/">Kui Jia</a>.</p>
+    <p class="intro-text">Previously, I led the core engine team at <a href="https://en.dexforce.com/core.html">DexForce Technology</a> ({{ dexforce.dateLabel | escape }}), directing the development of <a href="https://dexforce.com/products/DexVerse">DexVerse</a>, a physical intelligence engine built around generative simulation. My work included building infrastructure for robot simulation, synthetic data generation, and model training and deployment. I hold an M.Sc. in Signal Processing from NTU, Singapore, and joint B.Eng. degrees from UESTC and the University of Glasgow, with First Class Honours from Glasgow.</p>
     <div class="intro-links">
       <a href="mailto:yuecideng@link.cuhk.edu.cn"><i class="fas fa-envelope"></i> Email</a>
       <a href="https://scholar.google.com/citations?user=URHu9IUAAAAJ"><i class="ai ai-google-scholar"></i> Scholar</a>
@@ -37,15 +37,13 @@ redirect_from:
 
 <p class="research-summary">I build high-performance, scalable systems that connect generative worlds, hybrid simulation, and Sim2Real learning, enabling embodied agents to continually learn from their own rollouts in both simulated and real-world environments.</p>
 
-<figure class="research-agenda-figure">
-  <a class="research-agenda-link" href="images/research/sim2real-embodied-ai-agenda.png" aria-describedby="research-agenda-caption">
-    <picture>
-      <source srcset="images/research/sim2real-embodied-ai-agenda.webp" type="image/webp">
-      <img src="images/research/sim2real-embodied-ai-agenda.png" alt="Closed-loop Sim2Real research agenda: generate executable worlds, combine physics-based and neural world simulation, learn from verified experience, deploy to real robots, evaluate results, and feed failures back into world generation and calibration." width="1536" height="1024" loading="lazy" decoding="async">
-    </picture>
-  </a>
-  <figcaption id="research-agenda-caption">Select the diagram to view it at full resolution.</figcaption>
-</figure>
+<ul class="research-focus">
+  <li><strong>Systems</strong> — high-performance, heterogeneous, GPU-accelerated simulation and scalable data-generation and training infrastructure</li>
+  <li><strong>Simulation</strong> — generative, neural, and differentiable simulation for robot learning</li>
+  <li><strong>Embodied intelligence</strong> — physics-structured models, Sim2Real transfer, and online and continual learning</li>
+</ul>
+
+{% include research-architecture.html %}
 
 </section>
 

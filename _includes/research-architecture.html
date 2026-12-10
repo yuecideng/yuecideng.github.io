@@ -1,0 +1,126 @@
+{% assign architecture_icon_path = '/images/research/architecture/' | relative_url %}
+{% assign stage_heading = 'h3' %}
+{% if include.standalone %}
+  {% assign stage_heading = 'h2' %}
+{% endif %}
+
+<figure class="research-architecture" data-motion-mode="loop" aria-labelledby="research-architecture-title" aria-describedby="research-architecture-description">
+  <figcaption class="research-architecture-caption">
+    {% if include.standalone %}
+      <h1 id="research-architecture-title">{{ page.title | escape }}</h1>
+    {% else %}
+      <span id="research-architecture-title">Close Loop Generate Simulation and Model Learning</span>
+      <a href="{{ '/research-architecture/' | relative_url }}" class="research-architecture-expand">
+        Open diagram <img src="{{ architecture_icon_path }}expand.svg" alt="" width="26" height="26">
+      </a>
+    {% endif %}
+  </figcaption>
+  <span id="research-architecture-description" class="visually-hidden">Executable worlds feed hybrid simulation. Rollouts train and evaluate policies, whose actions drive further rollouts. Evaluation gaps guide world generation. Real robot deployments return experience to policy learning and observations to simulation calibration.</span>
+
+  <div class="architecture-grid">
+    <div class="architecture-stage architecture-worlds">
+      <{{ stage_heading }} class="architecture-stage-title">Generative worlds</{{ stage_heading }}>
+      <div class="architecture-node">
+        <img src="{{ architecture_icon_path }}task.svg" alt="" width="26" height="26">
+        <div>
+          <span class="architecture-node-name">World and task generation</span>
+          <span class="architecture-node-detail">Language, images, demonstrations, and robot specs</span>
+        </div>
+      </div>
+      <div class="architecture-node">
+        <img src="{{ architecture_icon_path }}assets.svg" alt="" width="26" height="26">
+        <div>
+          <span class="architecture-node-name">Generate and validate</span>
+          <span class="architecture-node-detail">Simulation-ready assets, scenes, and tasks</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="architecture-flow architecture-world-flow" aria-hidden="true">
+      <div class="architecture-arrow">Executable worlds<span class="architecture-connector-pulse"></span></div>
+    </div>
+
+    <div class="architecture-stage architecture-simulation">
+      <{{ stage_heading }} class="architecture-stage-title">Hybrid simulation</{{ stage_heading }}>
+      <div class="architecture-node">
+        <img src="{{ architecture_icon_path }}physics.svg" alt="" width="26" height="26">
+        <div>
+          <span class="architecture-node-name">Physics-based simulation</span>
+          <span class="architecture-node-detail">GPU-parallel physics and batch rendering</span>
+        </div>
+      </div>
+      <div class="architecture-node">
+        <img src="{{ architecture_icon_path }}dynamics.svg" alt="" width="26" height="26">
+        <div>
+          <span class="architecture-node-name">Neural world models</span>
+          <span class="architecture-node-detail">GS-World and learned dynamics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="architecture-flow architecture-simulation-flow" aria-hidden="true">
+      <div class="architecture-arrow">Rollouts<span class="architecture-connector-pulse"></span></div>
+      <div class="architecture-arrow architecture-arrow--return">Policy actions</div>
+    </div>
+
+    <div class="architecture-stage architecture-learning">
+      <{{ stage_heading }} class="architecture-stage-title">Learn &amp; adapt</{{ stage_heading }}>
+      <div class="architecture-node">
+        <img src="{{ architecture_icon_path }}training.svg" alt="" width="26" height="26">
+        <div>
+          <span class="architecture-node-name">Policy training</span>
+          <span class="architecture-node-detail">Train and evaluate with verified rollouts</span>
+        </div>
+      </div>
+      <div class="architecture-node">
+        <img src="{{ architecture_icon_path }}adaptation.svg" alt="" width="26" height="26">
+        <div>
+          <span class="architecture-node-name">Online adaptation</span>
+          <span class="architecture-node-detail">Sim2Real transfer and continual learning</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="architecture-robot-flow" aria-hidden="true">
+      <div class="architecture-arrow">Deploy policy<span class="architecture-connector-pulse"></span></div>
+      <div class="architecture-arrow architecture-arrow--return">Real experience<span class="architecture-connector-pulse"></span></div>
+    </div>
+
+    <div class="architecture-robots">
+      <{{ stage_heading }} class="architecture-stage-title">Real-world interaction</{{ stage_heading }}>
+      <ol class="architecture-steps" role="list">
+        <li class="architecture-node">
+          <img src="{{ architecture_icon_path }}deploy.svg" alt="" width="26" height="26">
+          <div>
+            <span class="architecture-node-name">Deploy</span>
+            <span class="architecture-node-detail">Run policies on real robots</span>
+          </div>
+        </li>
+        <li class="architecture-node">
+          <img src="{{ architecture_icon_path }}evaluate.svg" alt="" width="26" height="26">
+          <div>
+            <span class="architecture-node-name">Evaluate</span>
+            <span class="architecture-node-detail">Measure task outcomes</span>
+          </div>
+        </li>
+        <li class="architecture-node">
+          <img src="{{ architecture_icon_path }}experience.svg" alt="" width="26" height="26">
+          <div>
+            <span class="architecture-node-name">Capture experience</span>
+            <span class="architecture-node-detail">Log observations and trajectories</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="architecture-arrow architecture-arrow--return architecture-feedback architecture-world-feedback" aria-hidden="true">
+      <span>Evaluation gaps<span class="architecture-feedback-target"> → Generative worlds</span></span>
+      <svg class="architecture-feedback-pulse" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M999.5 20 V8.5 Q999.5 .5 991.5 .5 H8.5 Q.5 .5 .5 8.5 V20" pathLength="1" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+    <div class="architecture-arrow architecture-arrow--return architecture-feedback architecture-calibration" aria-hidden="true">
+      <span>World calibration<span class="architecture-feedback-target"> → Hybrid simulation</span></span>
+    </div>
+  </div>
+</figure>

@@ -4,6 +4,9 @@
 
 <!-- Custom styles -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/custom.css"/>
+{% if page.url == '/' or page.url == '/research-architecture/' %}
+<link rel="stylesheet" href="{{ '/assets/css/research-architecture.css' | relative_url }}"/>
+{% endif %}
 {% if page.resume or page.url == '/' %}
 <link rel="stylesheet" href="{{ '/assets/css/resume.css' | relative_url }}"/>
 {% endif %}

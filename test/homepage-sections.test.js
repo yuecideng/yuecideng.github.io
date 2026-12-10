@@ -75,6 +75,18 @@ test("renders the approved editorial section headings", () => {
   assert.ok(homepage.includes('<h2 id="publications">Publications</h2>'));
 });
 
+test("opens the research architecture in a standalone view", () => {
+  const title = "Close Loop Generate Simulation and Model Learning";
+  const diagramLink = homepage.match(/href="([^"]+)" class="research-architecture-expand"/);
+  assert.ok(diagramLink, "Missing the homepage diagram link");
+  assert.ok(homepage.includes(`<span id="research-architecture-title">${title}</span>`));
+  const standalone = fs.readFileSync(`_site${diagramLink[1]}index.html`, "utf8");
+  assert.ok(standalone.includes('class="research-architecture"'));
+  assert.ok(standalone.includes(`<h1 id="research-architecture-title">${title}</h1>`));
+  assert.ok(standalone.includes('href="/assets/css/research-architecture.css"'));
+  assert.ok(!standalone.includes("EmbodiChain"));
+});
+
 test("keeps project cards compact with the current CV roles and descriptions", () => {
   assert.equal((homepage.match(/class="research-row project-row"/g) || []).length, 2);
   assert.ok(
