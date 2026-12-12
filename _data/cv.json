@@ -142,7 +142,7 @@
         },
         {
           "label": "Website",
-          "url": "https://dexforce.com/embodichain/index.html#/"
+          "url": "https://dexforce.github.io/embodichain-site/en/"
         }
       ],
       "summary": "A modular, GPU-accelerated platform for simulation, synthetic data generation, and robot policy training and evaluation, supporting Sim2Real transfer."

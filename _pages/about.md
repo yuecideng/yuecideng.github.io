@@ -68,7 +68,7 @@ I welcome research or open source project collaborations on Embodied Intelligenc
   <div class="card-content">
     <h3 class="card-title"><a href="https://github.com/DexForce/EmbodiChain" class="papertitle">EmbodiChain: An end-to-end, GPU-accelerated, and modular platform for building generalized Embodied Intelligence</a></h3>
     <div class="card-links">
-      <a href="https://dexforce.com/embodichain/index.html#/"><i class="fas fa-globe" aria-hidden="true"></i> Website</a> | <a href="https://github.com/DexForce/EmbodiChain"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://dexforce.github.io/embodichain-site/en/"><i class="fas fa-globe" aria-hidden="true"></i> Website</a> | <a href="https://github.com/DexForce/EmbodiChain"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
     </div>
     <div class="card-authors"><strong>{{ embodichain.role | escape }}</strong></div>
     <p class="card-desc">{{ embodichain.summary | escape }}</p>
