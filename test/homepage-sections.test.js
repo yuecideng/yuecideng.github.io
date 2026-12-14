@@ -5,6 +5,7 @@ const vm = require("node:vm");
 
 const homepage = fs.readFileSync("_site/index.html", "utf8");
 const stylesheet = fs.readFileSync("assets/css/custom.css", "utf8");
+const embodichainTitle = "EmbodiChain: Generative Simulation and Model Learning for Physical AI";
 
 test("renders projects as a two-item editorial collection", () => {
   const start = homepage.indexOf(
@@ -18,18 +19,18 @@ test("renders projects as a two-item editorial collection", () => {
   assert.ok(grid.includes('aria-label="Research projects"'));
 });
 
-test("renders publication controls and thirteen publication rows", () => {
+test("renders publication controls and fourteen publication rows", () => {
   assert.ok(homepage.includes('id="pub-filter-bar"'));
   assert.ok(homepage.includes('class="publication-list"'));
   assert.equal(
     (homepage.match(/class="research-row publication-row pub-card"/g) || []).length,
-    13
+    14
   );
-  assert.equal((homepage.match(/<h3 class="card-title">/g) || []).length, 15);
+  assert.equal((homepage.match(/<h3 class="card-title">/g) || []).length, 16);
   assert.equal(
     (homepage.match(/class="research-row publication-row pub-card" data-year="2026"/g) || [])
       .length,
-    10
+    11
   );
   assert.equal(
     (homepage.match(/class="research-row publication-row pub-card" data-year="2025"/g) || [])
@@ -37,6 +38,20 @@ test("renders publication controls and thirteen publication rows", () => {
     3
   );
   assert.equal((homepage.match(/data-category="position"/g) || []).length, 1);
+});
+
+test("links to the NMG publication resources and the EmbodiChain paper", () => {
+  const cards = homepage.match(/<article class="research-row [\s\S]*?<\/article>/g) || [];
+  const nmg = cards.find((card) => card.includes("Neural Motion Generator:"));
+  const embodichain = cards.find((card) => card.includes(embodichainTitle));
+
+  assert.ok(nmg, "Missing the NMG publication card");
+  assert.ok(nmg.includes('<a href="https://arxiv.org/abs/2612.18506" class="action-link">'));
+  assert.ok(nmg.includes('<a href="https://gs-world.github.io/nmg/" class="action-link">'));
+  assert.ok(embodichain, "Missing the EmbodiChain project card");
+  assert.ok(
+    embodichain.includes('<a href="https://arxiv.org/abs/2612.18550"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>')
+  );
 });
 
 test("renders RoboSynChallenge with verified project resources", () => {
@@ -91,17 +106,7 @@ test("keeps project cards compact with the current CV roles and descriptions", (
   assert.equal((homepage.match(/class="research-row project-row"/g) || []).length, 2);
   assert.ok(
     homepage.includes(
-      '<h3 class="card-title"><a href="https://github.com/DexForce/EmbodiChain" class="papertitle">EmbodiChain: An end-to-end, GPU-accelerated, and modular platform'
-    )
-  );
-  assert.ok(
-    homepage.includes(
-      "EmbodiChain: An end-to-end, GPU-accelerated, and modular platform"
-    )
-  );
-  assert.ok(
-    homepage.includes(
-      "EmbodiChain: An end-to-end, GPU-accelerated, and modular platform"
+      `<h3 class="card-title"><a href="https://github.com/DexForce/EmbodiChain" class="papertitle">${embodichainTitle}</a></h3>`
     )
   );
   assert.ok(
@@ -122,7 +127,7 @@ test("shows the updated employment dates, joint degrees, and PDF CV entry", () =
 });
 
 test("renders publication venues and complete descriptions", () => {
-  assert.equal((homepage.match(/class="card-venue venue-pill"/g) || []).length, 10);
+  assert.equal((homepage.match(/class="card-venue venue-pill"/g) || []).length, 11);
   assert.equal((homepage.match(/class="publication-summary"/g) || []).length, 0);
   assert.ok(!/<details[^>]*\sopen(?:\s|>)/.test(homepage));
   assert.ok(homepage.includes("PAct generates complete, part-decomposed"));

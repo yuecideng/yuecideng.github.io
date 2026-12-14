@@ -132,7 +132,7 @@
       "summary": "Lead simulator-based data generation, Real2Sim mapping, and multimodal dataset and skill database development for robot learning."
     },
     {
-      "name": "EmbodiChain",
+      "name": "EmbodiChain: Generative Simulation and Model Learning for Physical AI",
       "role": "Project Lead",
       "url": "https://github.com/DexForce/EmbodiChain",
       "links": [
@@ -143,6 +143,10 @@
         {
           "label": "Website",
           "url": "https://dexforce.github.io/embodichain-site/en/"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.18550"
         }
       ],
       "summary": "A modular, GPU-accelerated platform for simulation, synthetic data generation, and robot policy training and evaluation, supporting Sim2Real transfer."
@@ -318,6 +322,14 @@
     }
   ],
   "publications": [
+    {
+      "name": "Neural Motion Generator: Learning Ordered Multi-Goal Motion without Demonstrations",
+      "publisher": "arXiv preprint",
+      "releaseDate": "2026",
+      "authors": "Chen Yang, Yueci Deng, Zhiyuan Hong, Xudong Han, Jian Chen, Jietao Chen, Kui Jia, Guiliang Liu",
+      "type": "preprint",
+      "website": "https://arxiv.org/abs/2612.18506"
+    },
     {
       "name": "DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering",
       "publisher": "arXiv preprint",

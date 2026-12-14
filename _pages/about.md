@@ -9,7 +9,8 @@ redirect_from:
 
 {% assign cv = site.data.cv %}
 {% assign dexforce = cv.work | where: 'company', 'DexForce Technology Co., Ltd.' | first %}
-{% assign embodichain = cv.projects | where: 'name', 'EmbodiChain' | first %}
+{% assign embodichain = cv.projects | where: 'url', 'https://github.com/DexForce/EmbodiChain' | first %}
+{% assign embodichain_paper = embodichain.links | where: 'label', 'Paper' | first %}
 {% assign open3d = cv.projects | where: 'name', 'Open3D' | first %}
 
 <div class="intro">
@@ -66,8 +67,9 @@ I welcome research or open source project collaborations on Embodied Intelligenc
     </a>
   </div>
   <div class="card-content">
-    <h3 class="card-title"><a href="https://github.com/DexForce/EmbodiChain" class="papertitle">EmbodiChain: An end-to-end, GPU-accelerated, and modular platform for building generalized Embodied Intelligence</a></h3>
+    <h3 class="card-title"><a href="{{ embodichain.url | escape }}" class="papertitle">{{ embodichain.name | escape }}</a></h3>
     <div class="card-links">
+      <a href="{{ embodichain_paper.url | escape }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a> |
       <a href="https://dexforce.github.io/embodichain-site/en/"><i class="fas fa-globe" aria-hidden="true"></i> Website</a> | <a href="https://github.com/DexForce/EmbodiChain"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
     </div>
     <div class="card-authors"><strong>{{ embodichain.role | escape }}</strong></div>
@@ -106,6 +108,31 @@ I welcome research or open source project collaborations on Embodied Intelligenc
 <p class="publication-author-legend"><sup>*</sup> Equal contribution; <sup>†</sup> Corresponding author</p>
 
 <div class="publication-list" aria-label="Selected publications">
+<article class="research-row publication-row pub-card" data-year="2026">
+  <div class="card-image">
+    <img src="{{ '/images/research/nmg.webp' | relative_url }}" alt="Franka FR3 and PiPER V100 robot arms executing ordered reaching goals" width="720" height="450" loading="lazy" decoding="async">
+  </div>
+  <div class="card-content">
+    <h3 class="card-title"><a href="https://gs-world.github.io/nmg/" class="papertitle">Neural Motion Generator: Learning Ordered Multi-Goal Motion without Demonstrations</a></h3>
+    <div class="card-authors">
+      Chen Yang,
+      <a href="https://yuecideng.github.io"><strong>Yueci Deng</strong></a>,
+      Zhiyuan Hong,
+      Xudong Han,
+      Jian Chen,
+      Jietao Chen,
+      <a href="http://kuijia.site/">Kui Jia</a>,
+      <a href="http://guiliang.me/">Guiliang Liu</a>
+    </div>
+    <div class="card-venue venue-pill">arXiv preprint, 2026</div>
+    <div class="action-links publication-links">
+      <a href="https://arxiv.org/abs/2612.18506" class="action-link"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>
+      <a href="https://gs-world.github.io/nmg/" class="action-link"><i class="fas fa-globe" aria-hidden="true"></i> Project</a>
+    </div>
+    <p class="card-desc">NMG trains one closed-loop policy per robot arm using analytic policy gradients through differentiable kinematics, enabling reactive execution of ordered joint-space and end-effector goals.</p>
+  </div>
+</article>
+
 <article class="research-row publication-row pub-card" data-year="2026">
   <div class="card-image">
     <img src="https://robbinw.github.io/DemoFoundry-Web/media/figures/method.webp" alt="DemoFoundry pipeline for pairing recordings, training the renderer, and synthesizing robot demonstrations" loading="lazy" decoding="async">
