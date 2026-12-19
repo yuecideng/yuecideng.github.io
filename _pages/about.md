@@ -73,7 +73,7 @@ I welcome research or open source project collaborations on Embodied Intelligenc
       <a href="https://dexforce.github.io/embodichain-site/en/"><i class="fas fa-globe" aria-hidden="true"></i> Website</a> | <a href="https://github.com/DexForce/EmbodiChain"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
     </div>
     <div class="card-authors"><strong>{{ embodichain.role | escape }}</strong></div>
-    <p class="card-desc">{{ embodichain.summary | escape }}</p>
+    <p class="card-desc">{{ embodichain.summary | escape | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
   </div>
 </article>
 
@@ -173,7 +173,7 @@ I welcome research or open source project collaborations on Embodied Intelligenc
       <a href="http://kuijia.site/">Kui Jia</a>,
       <a href="http://guiliang.me/">Guiliang Liu</a><sup>†</sup>
     </div>
-    <div class="card-venue venue-pill">arXiv preprint, 2026</div>
+    <div class="card-venue venue-pill">International Conference on Learning Representations (ICLR), 2026</div>
     <div class="action-links publication-links">
       <a href="https://arxiv.org/abs/2610.12333" class="action-link"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>
       <a href="https://arxiv.org/pdf/2610.12333" class="action-link"><i class="fas fa-file-pdf" aria-hidden="true"></i> PDF</a>

@@ -56,7 +56,7 @@
       </div>
       <p class="resume-role">{{ entry.role | escape }}{% if entry.funding %} <span class="resume-funding">{{ entry.funding | escape }}</span>{% endif %}</p>
       {% if entry.organization %}<p class="resume-detail">{{ entry.organization | escape }}</p>{% endif %}
-      <p>{{ entry.summary | escape }}</p>
+      {{ entry.summary | escape | markdownify | strip }}
       {% if entry.links.size > 0 %}
       <p class="resume-detail">
         {% for link in entry.links %}<a href="{{ link.url }}">{{ link.label | escape }}</a>{% unless forloop.last %} &middot; {% endunless %}{% endfor %}

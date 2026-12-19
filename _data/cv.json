@@ -149,7 +149,7 @@
           "url": "https://arxiv.org/abs/2612.18550"
         }
       ],
-      "summary": "A modular, GPU-accelerated platform for simulation, synthetic data generation, and robot policy training and evaluation, supporting Sim2Real transfer."
+      "summary": "**EmbodiChain** is a unified, GPU-accelerated platform for **Generative Simulation and Model Learning in Physical AI**. It integrates multiphysics simulation, reusable task execution, and Real2Sim/Gen2Sim workflows so you can build interactive worlds, scale robot experience, and learn both policies and dynamics models in simulation."
     },
     {
       "name": "Open3D",
@@ -340,10 +340,10 @@
     },
     {
       "name": "RiCo: Neural Simulation of Rigid-Body Interactions via Local Contact Reasoning",
-      "publisher": "arXiv preprint",
+      "publisher": "ICLR",
       "releaseDate": "2026",
       "authors": "Ruixiang Ouyang, Guanren Qiao, Fansen Meng, Yueci Deng, Ruixing Jin, Kui Jia, Guiliang Liu†",
-      "type": "preprint",
+      "type": "conference",
       "website": "https://arxiv.org/abs/2610.12333"
     },
     {

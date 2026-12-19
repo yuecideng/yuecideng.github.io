@@ -109,12 +109,21 @@ test("keeps project cards compact with the current CV roles and descriptions", (
       `<h3 class="card-title"><a href="https://github.com/DexForce/EmbodiChain" class="papertitle">${embodichainTitle}</a></h3>`
     )
   );
-  assert.ok(
-    homepage.includes("A modular, GPU-accelerated platform for simulation, synthetic data generation")
-  );
   assert.ok(homepage.includes("<strong>Project Lead</strong>"));
   assert.ok(homepage.includes("<strong>Open-source Collaborator</strong>"));
   assert.ok(homepage.includes("Collaborate on tensor-based geometry, 3D reconstruction"));
+});
+
+test("renders the same emphasized EmbodiChain summary on the homepage and CV", () => {
+  const cv = fs.readFileSync("_site/cv/index.html", "utf8");
+  const summary =
+    "<strong>EmbodiChain</strong> is a unified, GPU-accelerated platform for " +
+    "<strong>Generative Simulation and Model Learning in Physical AI</strong>. " +
+    "It integrates multiphysics simulation, reusable task execution, and Real2Sim/Gen2Sim " +
+    "workflows so you can build interactive worlds, scale robot experience, and learn " +
+    "both policies and dynamics models in simulation.";
+  assert.ok(homepage.includes(`<p class="card-desc">${summary}</p>`));
+  assert.ok(cv.includes(`<p>${summary}</p>`));
 });
 
 test("shows the updated employment dates, joint degrees, and PDF CV entry", () => {
@@ -127,6 +136,9 @@ test("shows the updated employment dates, joint degrees, and PDF CV entry", () =
 });
 
 test("renders publication venues and complete descriptions", () => {
+  const rico = homepage.split("<article ").find((card) => card.includes("RiCo: Neural Simulation"));
+  assert.ok(rico?.includes("International Conference on Learning Representations (ICLR), 2026"));
+  assert.ok(rico.includes('href="https://arxiv.org/abs/2610.12333"'));
   assert.equal((homepage.match(/class="card-venue venue-pill"/g) || []).length, 11);
   assert.equal((homepage.match(/class="publication-summary"/g) || []).length, 0);
   assert.ok(!/<details[^>]*\sopen(?:\s|>)/.test(homepage));
